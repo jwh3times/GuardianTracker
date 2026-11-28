@@ -17,6 +17,21 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.153] - 2026-11-28
+
+### Changed
+
+- `docs/agents/merging.md` now says to read the shared-skills PR's head after
+  catching it up with `main`. The bot rebuilds that branch and force-pushes
+  it when `main` moves, so a head with one parent, not the two-parent catch-up
+  merge, carries changes nobody has approved yet.
+
+### Fixed
+
+- `docs/agents/merging.md` no longer says `Changelog Version` rejects any edit
+  to `CHANGELOG.md`. It names what the check rejects: a version section the
+  branch adds or renumbers, and entries left in `[Unreleased]`.
+
 ## [1.18.152] - 2026-11-28
 
 ### Fixed
@@ -3057,7 +3072,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.152...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.153...HEAD
+[1.18.153]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.152...v1.18.153
 [1.18.152]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.151...v1.18.152
 [1.18.151]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.150...v1.18.151
 [1.18.150]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.149...v1.18.150
