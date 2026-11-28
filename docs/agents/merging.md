@@ -68,6 +68,13 @@ Services` on `main` and every open PR at once. Grep the failing log for `GO-20`:
 - **The ruleset requires up-to-date branches, and auto-merge is off.** A `BEHIND` PR needs
   `gh pr update-branch <n>` and a fresh green run, so merge several PRs one at a time: update,
   wait for the required checks, merge, then update the next.
+- **The shared-skills PR (`chore/take-skills`, opened by the release App) is rebuilt, not caught
+  up.** When `main` moves, the bot rebuilds the branch on the new `main` and force-pushes it, so
+  the head that follows `gh pr update-branch` can carry a skills snapshot nobody has read (#577).
+  Read the new head's parents
+  (`gh api repos/jwh3times/GuardianTracker/commits/<sha> --jq '[.parents[].sha]'`): the
+  catch-up's own merge has two, the old head and `main`. A single parent is a new push, which needs
+  the maintainer's approval again.
 - **No branch names a version**, so open PRs merge in any order: each carries only its own
   `changelog.d/` fragment, and catching up with `main` never touches `CHANGELOG.md`. A conflict in
   `CHANGELOG.md` means the branch edited it, which `Changelog Version` rejects; move the entries
