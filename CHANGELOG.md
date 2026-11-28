@@ -17,6 +17,14 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.151] - 2026-11-28
+
+### Fixed
+
+- The open-pr settings' Fast checks list now says the frontend Vitest suite
+  (`npm test -- --coverage`) takes about 30 seconds on CI and up to a minute
+  on Windows, instead of about 10 seconds.
+
 ## [1.18.150] - 2026-11-28
 
 ### Changed
@@ -3035,7 +3043,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.150...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.151...HEAD
+[1.18.151]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.150...v1.18.151
 [1.18.150]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.149...v1.18.150
 [1.18.149]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.148...v1.18.149
 [1.18.148]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.147...v1.18.148
