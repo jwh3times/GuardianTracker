@@ -286,8 +286,11 @@ jobs:
     # by name, so renaming it would block every PR until the ruleset changed.
     #
     # PRs only: a branch's entries are its changelog.d/ fragment, which version.yml stamps after
-    # the merge. The guard checks the fragments parse and that the branch edits no released
-    # section, no `## [Unreleased]` entry and no fragment already on main. A Dependabot PR touches
+    # the merge. The guard checks the fragments parse, and rejects a branch that adds, removes,
+    # reorders or renumbers a CHANGELOG.md version section (a backfill for an already-tagged
+    # version excepted), changes `## [Unreleased]` and leaves a list item in it, or edits or
+    # deletes a fragment already on main. It reads only CHANGELOG.md's version headings and
+    # `## [Unreleased]`, so an edit inside a released section passes. A Dependabot PR touches
     # none of them and passes; version.yml gives its merge a section from its PR title.
     if: github.event_name == 'pull_request'
 
@@ -300,5 +303,5 @@ jobs:
       - name: Test the version, changelog check and stamp scripts
         run: node --test scripts/next-version.test.mjs scripts/check-changelog.test.mjs scripts/stamp-changelog.test.mjs
 
-      - name: Verify the changelog fragments and that no released section changed
+      - name: Verify the changelog fragments and version headings
         run: node scripts/check-changelog.mjs
