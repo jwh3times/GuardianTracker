@@ -49,10 +49,14 @@ workflow and `.github/workflows/browser.yml` provision Node from the root
 3. **test-go-services** — `go vet`, Staticcheck 2026.2.2, declared `govulncheck` tool v1.6.0 via `go tool govulncheck`, `go test -race` + Postgres container; statement coverage ≥60%
 4. **build-docker-images** — `npm run test:docker-context` verifies both application `.dockerignore` policies with synthetic fixtures and a real Docker scratch `COPY` probe. `npm run test:nginx-headers` verifies security-header inheritance and cache behavior over HTTP using the pinned nginx runtime and synthetic assets. The job then validates application image builds (no push configured). Neither probe reads local environment files.
 5. **changelog-version** (check name `Changelog Version`, kept because the ruleset
-   requires it) — verifies the branch's `changelog.d/` fragments parse and that it
-   edits no released `CHANGELOG.md` section, no `## [Unreleased]` entry and no
-   fragment already on `main` (`scripts/check-changelog.mjs`). A PR with no fragment,
-   such as Dependabot's, passes; `version.yml` writes its section from the PR title.
+   requires it) — verifies the branch's `changelog.d/` fragments parse, and rejects a
+   branch that adds, removes, reorders or renumbers a `CHANGELOG.md` version section
+   (except a backfill for a version already tagged but with no section), changes
+   `## [Unreleased]` and leaves a list item in it, or edits or deletes a fragment already
+   on `main` (`scripts/check-changelog.mjs`). It reads only `CHANGELOG.md`'s version
+   headings and `[Unreleased]`, so an edit inside a released section passes. A PR with
+   no fragment, such as Dependabot's, passes; `version.yml` writes its section from the
+   PR title.
 
 The workflow also runs **Test Workspace Portability (Windows)** as a non-required
 validation job. It executes the portability suite and the Minikube startup test on

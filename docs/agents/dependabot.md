@@ -120,8 +120,10 @@ Regression) and `version.yml` (the release after a merge).
   `ci-cd.yml` to the same `major.minor` (the Debian tag, with its digest), update the tag in
   `.claude/agents/postgres-specialist.md`, run `npm run sync:agents`, then
   `node --test scripts/postgres-pin-policy.test.mjs`. `sync:image-pins` does not own this pin.
-  The retired-tag sweep skips the release history, whose released sections quote the tag each
-  release ran and which `Changelog Version` does not let a branch edit (#515 was red on those).
+  The retired-tag sweep skips the release history (`CHANGELOG.md`, `changelog.d/` and
+  `docs/changelog/`), which records the tag each release ran; rewriting it would falsify that
+  record. #515 was red partly because the sweep, which did not yet skip the history, flagged
+  those tags.
 - **PostgreSQL major** (postgres X to N): moving the tag does not migrate data. After the merge,
   stop the crash-looping service (`docker compose stop postgres`). Then move the old cluster
   aside, where the entrypoint's `*/docker` check no longer finds it, keeping it intact and

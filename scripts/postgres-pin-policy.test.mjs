@@ -164,9 +164,9 @@ export function retiredReferences(files, allowed) {
   const failures = [];
 
   for (const { file, contents } of files) {
-    // Release history records the image each release ran, and no branch may edit
-    // a released section (`Changelog Version`), so a retired tag there is
-    // history, not stale guidance. Without this, every PostgreSQL tag bump fails.
+    // Release history records the image each release ran, so a retired tag there
+    // is history, not stale guidance, and rewriting it would falsify that record.
+    // Without this, every PostgreSQL tag bump fails.
     if (isReleaseHistory(file)) continue;
     // Requires the `<major>.<minor>` tag shape so `postgres:5432` host:port
     // pairs inside connection strings are not mistaken for image references.
