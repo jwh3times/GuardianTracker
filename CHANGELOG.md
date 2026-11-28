@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.155] - 2026-11-28
+
+### Changed
+
+- Take the latest shared skills and scripts from `jwh3times/skills` (#585)
+
 ## [1.18.154] - 2026-11-28
 
 ### Fixed
@@ -3081,7 +3087,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.154...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.155...HEAD
+[1.18.155]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.154...v1.18.155
 [1.18.154]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.153...v1.18.154
 [1.18.153]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.152...v1.18.153
 [1.18.152]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.151...v1.18.152
