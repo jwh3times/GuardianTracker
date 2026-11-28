@@ -74,11 +74,13 @@ Services` on `main` and every open PR at once. Grep the failing log for `GO-20`:
   Read the new head's parents
   (`gh api repos/jwh3times/GuardianTracker/commits/<sha> --jq '[.parents[].sha]'`): the
   catch-up's own merge has two, the old head and `main`. A single parent is a new push, which needs
-  the maintainer's approval again.
+  the maintainer's word to merge again.
 - **No branch names a version**, so open PRs merge in any order: each carries only its own
   `changelog.d/` fragment, and catching up with `main` never touches `CHANGELOG.md`. A conflict in
-  `CHANGELOG.md` means the branch edited it, which `Changelog Version` rejects; move the entries
-  into the branch's fragment.
+  `CHANGELOG.md` means the branch edited it. Move any entries it added into the branch's fragment:
+  `Changelog Version` rejects a version section the branch adds or renumbers and entries it leaves
+  in `## [Unreleased]`, though prose such as the policy at the top may change
+  ([ci.md](ci.md#cicd) has the full list).
 - **Check the branch's base before opening a PR.** `git diff --stat origin/main..HEAD` shows a
   wrong base as unrelated files; `git rebase --onto origin/main <old-base>` fixes it.
 
