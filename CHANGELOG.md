@@ -17,6 +17,15 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.154] - 2026-11-28
+
+### Fixed
+
+- `AGENTS.md` no longer says a read-only agent's generated Codex file gets
+  `sandbox_mode = "read-only"`. It says the read-only fact survives only as a
+  line opening the agent's `developer_instructions`, which nothing enforces,
+  since Codex ignores `sandbox_mode` in a custom agent file.
+
 ## [1.18.153] - 2026-11-28
 
 ### Changed
@@ -3072,7 +3081,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.153...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.154...HEAD
+[1.18.154]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.153...v1.18.154
 [1.18.153]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.152...v1.18.153
 [1.18.152]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.151...v1.18.152
 [1.18.151]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.150...v1.18.151
