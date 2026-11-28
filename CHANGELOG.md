@@ -17,6 +17,20 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.152] - 2026-11-28
+
+### Fixed
+
+- `CONTRIBUTING.md`, `docs/agents/ci.md` and the `Changelog Version` job in
+  `ci-cd.yml` now describe what the check rejects: a version section added,
+  removed, reordered or renumbered, an `[Unreleased]` change that leaves a list
+  item, an edit to another merge's fragment, or a fragment that doesn't parse.
+  They no longer say it rejects an edit inside a released section, which it
+  never did.
+- `docs/agents/dependabot.md` and the PostgreSQL pin policy test give the real
+  reason the retired-tag sweep skips the release history: it records the tag
+  each release ran.
+
 ## [1.18.151] - 2026-11-28
 
 ### Fixed
@@ -3043,7 +3057,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.151...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.152...HEAD
+[1.18.152]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.151...v1.18.152
 [1.18.151]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.150...v1.18.151
 [1.18.150]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.149...v1.18.150
 [1.18.149]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.148...v1.18.149
