@@ -385,9 +385,11 @@ the authored trees may hold no links at all. Regenerate instead.
 
 Codex has no per-agent tool allowlist, so the `tools:`, `model:`, and `color:`
 frontmatter keys are dropped in the generated TOML rather than translated. The one
-fact that survives is read-only access: an agent whose `tools:` list names no
-file-writing tool (`Write`, `Edit`, `MultiEdit`, `NotebookEdit`) gets
-`sandbox_mode = "read-only"`.
+fact that survives is read-only access, and only as advice: an agent whose `tools:` list
+names no file-writing tool (`Write`, `Edit`, `MultiEdit`, `NotebookEdit`) has its
+`developer_instructions` open with a line saying it only reads. Nothing in the file
+enforces it, since Codex runs a subagent in its parent's sandbox and ignores a custom
+agent file's `sandbox_mode`.
 
 ## Agent skills
 
