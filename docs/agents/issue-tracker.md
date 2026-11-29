@@ -46,7 +46,7 @@ token's `project` scope (`gh auth refresh -h github.com -s project`, in a real t
 
 Fields: `Chain` (single-select), `Order` (number), `Blocked By` (text), `Gate`
 (text), `ADR` (text), `Status` (single-select), `Triage` (single-select),
-`Priority` (single-select).
+`Priority` (single-select), `Due` (date).
 
 **Every board item is an issue.** The board holds no draft items
 ([ADR 0026](../adr/0026-every-board-item-is-an-issue.md)). New work is filed as an
@@ -69,8 +69,10 @@ slice label no item carries, and exits non-zero when it finds any. Clear each to
 through your `gh` session, so it runs locally; CI tests only its parsing.
 
 **Reading `gh project item-list` directly.** Scripts and skills that list the whole board still
-read `gh project item-list 4 --owner jwh3times --format json`, and it answers quietly wrong:
+read `gh project item-list 4 --owner jwh3times --format json --limit 1000`, and it answers quietly
+wrong:
 
+- Without `--limit`, `item-list` returns only the first 30 items and says nothing about the rest.
 - `item-list` doesn't camel-case field names: `Blocked By` is the key `"blocked By"` and `ADR` is
   `"aDR"`. A guessed `.blockedBy` reads `undefined` for every row and makes the whole board look
   ready. Dump one item with `JSON.stringify(item, null, 2)` and copy the key names.
