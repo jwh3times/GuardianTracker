@@ -31,15 +31,22 @@ Task status lives on the private user-level Project `Guardian Tracker`
 (project number **4**, owner `jwh3times`), linked to both this repository and the
 private companion. See [ADR 0022](../adr/0022-github-owns-task-status.md).
 
-- **List items**: `gh project item-list 4 --owner jwh3times --format json`
-- **Read fields**: `gh project field-list 4 --owner jwh3times --format json --jq '.fields[] | "\(.name) | \(.id)"'`
-- **Add an issue**: `gh project item-add 4 --owner jwh3times --url <issue-url>`. Every new issue
-  goes on the board, then gets `Status`, `Priority` and `Triage` set.
-- **Set a field**: `gh project item-edit --id <item-id> --project-id <project-id> --field-id <field-id> --text "..."` (or `--number`, or `--single-select-option-id`)
+Add, change and read a board item only through the shared skills' board script, never
+`gh project item-add` or `gh project item-edit`. The script finds an item from its issue, matches
+field and option names as the board shows them, and reads every write back. Writes need the `gh`
+token's `project` scope (`gh auth refresh -h github.com -s project`, in a real terminal).
+
+- **List fields and options**: `node .agents/skills/end-session/board.mjs fields --board "jwh3times 4"`
+- **Add an issue and set its fields**: `node .agents/skills/end-session/board.mjs file --board "jwh3times 4" --item <owner/name#N> --set "Status=Todo" --set "Priority=<P1–P4>" --set "Triage=<triage label>"`.
+  Every new issue goes on the board with `Status`, `Priority` and `Triage` set in this one call;
+  the values come from [Board fields](#board-fields).
+- **Change a field**: `node .agents/skills/end-session/board.mjs set --board "jwh3times 4" --item <owner/name#N> --set "<Field>=<value>"`.
+  `--set` repeats, and `--set "<Field>="` clears a field.
+- **Read an item**: `node .agents/skills/end-session/board.mjs get --board "jwh3times 4" --item <owner/name#N>`
 
 Fields: `Chain` (single-select), `Order` (number), `Blocked By` (text), `Gate`
 (text), `ADR` (text), `Status` (single-select), `Triage` (single-select),
-`Priority` (single-select).
+`Priority` (single-select), `Due` (date).
 
 **Every board item is an issue.** The board holds no draft items
 ([ADR 0026](../adr/0026-every-board-item-is-an-issue.md)). New work is filed as an
@@ -61,22 +68,20 @@ slice label no item carries, and exits non-zero when it finds any. Clear each to
 `Unblocked`, or `Shipped` is treated as cleared. It reads the private board
 through your `gh` session, so it runs locally; CI tests only its parsing.
 
-**`gh project` answers quietly wrong.** Every id form addresses something, so a wrong one edits the
-wrong object, and even a right one may not land:
+**Reading `gh project item-list` directly.** Scripts and skills that list the whole board still
+read `gh project item-list 4 --owner jwh3times --format json --limit 1000`, and it answers quietly
+wrong:
 
-- `item-edit --id` takes the content id (`DI_…`) for `--title`/`--body` and the project item id
-  (`PVTI_…`) for `--field-id` edits; `item-list` returns both, as `.content.id` and `.id`. A wrong
-  value in `--project-id` also exits 0 and changes nothing.
-- An `item-edit` can exit 0 without applying. Re-read ids from a fresh `item-list` right before each
-  edit, and read every write back.
+- Without `--limit`, `item-list` returns only the first 30 items and says nothing about the rest.
 - `item-list` doesn't camel-case field names: `Blocked By` is the key `"blocked By"` and `ADR` is
   `"aDR"`. A guessed `.blockedBy` reads `undefined` for every row and makes the whole board look
   ready. Dump one item with `JSON.stringify(item, null, 2)` and copy the key names.
-- `item-list` can lag a just-added item; verify by querying the item id you hold.
+- `item-list` can lag a just-added item by up to a minute; read the item back with
+  `board.mjs get` instead.
 - Issues and PRs share one number sequence, and `gh issue edit` happily edits a PR. Read a new
   issue's number from the command that created it, never by guessing the next one.
-- A bulk audit (a full `item-list` plus about 60 edits) can exhaust the GraphQL budget; it resets
-  within a minute. Batch edits and read back once at the end.
+- A bulk audit (a full `item-list` plus many edits) can exhaust the GraphQL budget; it resets
+  within a minute.
 - `Order` is relative position, not a slice number: slice labels live in item titles.
 
 **When the frontier is empty, check the external blockers.** An item blocked on an upstream fix
