@@ -17,6 +17,16 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.156] - 2026-11-29
+
+### Fixed
+
+- `docs/agents/issue-tracker.md` no longer tells agents to add and edit board
+  items with `gh project item-add` and `gh project item-edit`, which the shared
+  skills forbid. It gives the board script's `fields`, `file`, `set` and `get`
+  commands, says writes need the `gh` token's `project` scope, and keeps only
+  the pitfalls that still apply to reading `gh project item-list` directly.
+
 ## [1.18.155] - 2026-11-28
 
 ### Changed
@@ -3087,7 +3097,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.155...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.156...HEAD
+[1.18.156]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.155...v1.18.156
 [1.18.155]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.154...v1.18.155
 [1.18.154]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.153...v1.18.154
 [1.18.153]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.152...v1.18.153
