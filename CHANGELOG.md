@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.159] - 2026-12-03
+
+### Changed
+
+- chore: bump `@tanstack/react-virtual` from `3.14.28` to `3.14.30` in `/frontend` in the npm-minor-and-patch group (#593)
+
 ## [1.18.158] - 2026-11-30
 
 ### Changed
@@ -3109,7 +3115,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.158...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.159...HEAD
+[1.18.159]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.158...v1.18.159
 [1.18.158]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.157...v1.18.158
 [1.18.157]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.156...v1.18.157
 [1.18.156]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.155...v1.18.156
