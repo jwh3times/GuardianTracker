@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.163] - 2026-12-04
+
+### Changed
+
+- chore: bump `node` from `26.13.1-alpine3.24` to `26.14.0-alpine3.24` in `/frontend` in the docker-minor-and-patch group across 1 directory (#596)
+
 ## [1.18.162] - 2026-12-04
 
 ### Changed
@@ -3133,7 +3139,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.162...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.163...HEAD
+[1.18.163]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.162...v1.18.163
 [1.18.162]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.161...v1.18.162
 [1.18.161]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.160...v1.18.161
 [1.18.160]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.159...v1.18.160
