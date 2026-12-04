@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.160] - 2026-12-03
+
+### Changed
+
+- The local Vite dev server and `vite preview` now use `strictPort`: when port `5273` is already taken, Vite fails at start instead of moving to the next free port, which the OAuth redirect and the API's CORS allow-list would reject. Preview stays on `5273`, the only origin those accept locally. `SETUP.md#ports` describes the stack's slot in a shared local port allocation, reserves the block `41100`–`41199` for new local ports, and adds the test Postgres (`5533`), the fake Bungie e2e host (`8090`) and the preview server to its port table.
+
 ## [1.18.159] - 2026-12-03
 
 ### Changed
@@ -3115,7 +3121,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.159...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.160...HEAD
+[1.18.160]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.159...v1.18.160
 [1.18.159]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.158...v1.18.159
 [1.18.158]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.157...v1.18.158
 [1.18.157]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.156...v1.18.157
