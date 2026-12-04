@@ -11,12 +11,12 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",
-    "@tanstack/react-virtual": "^3.14.30",
+    "@tanstack/react-virtual": "^3.14.31",
     "clsx": "^2.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.3",
-    "tailwind-merge": "^3.7.1"
+    "tailwind-merge": "^3.7.2"
   },
   "scripts": {
     "dev": "vite",
@@ -52,7 +52,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.0.1",
     "msw": "^3.0.8",
-    "oxlint": "1.95.0",
+    "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
     "postcss": "^8.5.34",
     "prettier": "^3.10.1",

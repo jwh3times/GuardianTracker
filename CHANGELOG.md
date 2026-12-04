@@ -17,6 +17,18 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.162] - 2026-12-04
+
+### Changed
+
+- chore: bump the `npm-minor-and-patch` group in `/frontend` with 3 updates (#597)
+
+## [1.18.161] - 2026-12-04
+
+### Changed
+
+- chore: bump `github.com/golang-jwt/jwt/v5` from `5.3.1` to `5.4.0` in `/backend/api-service` in the go-minor-and-patch group (#595)
+
 ## [1.18.160] - 2026-12-03
 
 ### Changed
@@ -3121,7 +3133,9 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.160...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.162...HEAD
+[1.18.162]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.161...v1.18.162
+[1.18.161]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.160...v1.18.161
 [1.18.160]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.159...v1.18.160
 [1.18.159]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.158...v1.18.159
 [1.18.158]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.157...v1.18.158
