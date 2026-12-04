@@ -17,7 +17,10 @@ export default defineConfig(({ mode }) => {
       // 5273 is the frontend host port (was 3000). This
       // port is also the OAuth redirect origin — keep it in sync with the API's
       // AUTH_REDIRECT_URI/CORS and the redirect registered in the Bungie app.
+      // strictPort: fail on a busy port rather than drift to one OAuth/CORS reject
+      // (SETUP.md#ports).
       port: 5273,
+      strictPort: true,
       allowedHosts: tunnelHost ? [tunnelHost] : [],
       proxy: {
         "/api": {
@@ -26,8 +29,11 @@ export default defineConfig(({ mode }) => {
         },
       },
     },
+    // Preview shares the dev port: it is the only origin the API's OAuth redirect
+    // and CORS allowlist accept locally.
     preview: {
       port: 5273,
+      strictPort: true,
     },
     build: {
       outDir: "dist",

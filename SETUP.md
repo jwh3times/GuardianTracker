@@ -318,17 +318,31 @@ See [k8s/README.md](./k8s/README.md) for script details and troubleshooting.
 
 ## Ports
 
-Host ports are offset where useful so the stack can run beside other local
-projects. Container ports stay fixed.
+Host ports are offset so the stack can run beside other local projects.
+Container ports stay fixed. Guardian Tracker's host-port allocation is slot 1
+of a shared scheme (Vite dev and preview `5273`, with `4273` reserved;
+Postgres `5532`/`5533`/`5534`; pgAdmin `5150`; API `8081`), plus the fixed
+port `8090` and the private block `41100`–`41199`: any new local port (a stub,
+inspector, or extra service) takes the lowest unused number there. On the
+maintainer's Windows machine the map of every local project's ports is
+`C:\dev\PORTS.md`.
 
 | Service               | Internal | Host / exposed | Defined in                                                                                     |
 | --------------------- | -------- | -------------- | ---------------------------------------------------------------------------------------------- |
-| Frontend dev (Vite)   | `5273`   | `5273`         | `frontend/vite.config.ts`, `frontend/Dockerfile.dev`                                           |
+| Frontend dev (Vite)   | `5273`   | `5273`         | `frontend/vite.config.ts` (`strictPort`), `frontend/Dockerfile.dev`                            |
+| Frontend preview      | —        | `5273`         | `frontend/vite.config.ts` (`strictPort`); shares the OAuth/CORS origin, so `4273` stays unused |
 | Frontend prod (nginx) | `8080`   | `5273`         | `frontend/nginx.conf`, `frontend/Dockerfile`, `docker-compose.yml`                             |
 | API service           | `8081`   | `8081`         | `backend/api-service/config/config.go`, `backend/api-service/Dockerfile`, `docker-compose.yml` |
 | Postgres              | `5432`   | `5532`         | `docker-compose.yml`, `.env.example`                                                           |
 | pgAdmin               | `80`     | `5150`         | `docker-compose.yml`, `.env.example`                                                           |
+| Test Postgres         | `5432`   | `5533`         | `docker-compose.yml`, `.env.example`, `backend/api-service/test-local.ps1`                     |
 | E2E Postgres          | `5432`   | `5534`         | `docker-compose.yml`, `.env.example`                                                           |
+| Fake Bungie (e2e)     | —        | `8090`         | `backend/api-service/internal/e2efixture/server.go`, `frontend/playwright.config.ts`           |
+
+Vite fails on a busy port instead of moving to the next one, because the OAuth
+redirect and CORS origin only accept `5273`. A local `.env` may still carry
+`REDIS_PORT=6379`, but no service uses Redis; if one is ever added, publish it
+from the private block (for example `41100`), not on `6379`.
 
 Compose mappings:
 
