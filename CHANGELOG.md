@@ -17,6 +17,18 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.165] - 2026-12-07
+
+### Changed
+
+- chore: bump `alpine` from `3.24.4` to `3.25.0` in `/backend/api-service` in the docker-minor-and-patch group across 1 directory (#600)
+
+## [1.18.164] - 2026-12-07
+
+### Changed
+
+- chore: bump `actions/setup-node` from `7.1.0` to `7.2.0` in the actions-minor-and-patch group (#599)
+
 ## [1.18.163] - 2026-12-04
 
 ### Changed
@@ -3139,7 +3151,9 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.163...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.165...HEAD
+[1.18.165]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.164...v1.18.165
+[1.18.164]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.163...v1.18.164
 [1.18.163]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.162...v1.18.163
 [1.18.162]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.161...v1.18.162
 [1.18.161]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.160...v1.18.161
