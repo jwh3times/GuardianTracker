@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.169] - 2026-12-08
+
+### Changed
+
+- chore: bump `msw` from `3.0.8` to `3.0.9` in `/frontend` in the npm-minor-and-patch group (#603)
+
 ## [1.18.168] - 2026-12-08
 
 ### Changed
@@ -3169,7 +3175,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.168...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.169...HEAD
+[1.18.169]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.168...v1.18.169
 [1.18.168]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.167...v1.18.168
 [1.18.167]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.166...v1.18.167
 [1.18.166]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.165...v1.18.166
