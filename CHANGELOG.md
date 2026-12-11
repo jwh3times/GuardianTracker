@@ -17,6 +17,19 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.176] - 2026-12-11
+
+### Fixed
+
+- `docs/agents/merging.md` no longer claims a `@dependabot rebase` comment drops a
+  commit someone pushed to a Dependabot branch, which GitHub does not document. It
+  keeps the rule to catch such a PR up with `gh pr update-branch` and gives GitHub's
+  documented reasons: by default Dependabot stops rebasing a PR once others commit
+  to it, and `@dependabot recreate` overwrites any edits. It also says
+  `gh pr update-branch` cannot clear a conflict, so a conflicting PR that carries a
+  fix takes `@dependabot recreate` and the fix pushed again, on the maintainer's
+  word.
+
 ## [1.18.175] - 2026-12-11
 
 ### Changed
@@ -3229,7 +3242,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.175...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.176...HEAD
+[1.18.176]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.175...v1.18.176
 [1.18.175]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.174...v1.18.175
 [1.18.174]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.173...v1.18.174
 [1.18.173]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.172...v1.18.173
