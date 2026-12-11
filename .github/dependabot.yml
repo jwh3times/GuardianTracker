@@ -136,8 +136,9 @@ updates:
     # the highest tag: once a new Go minor ships, a patch for the current minor
     # would never arrive. Patches only, so a minor move (which can also need a
     # Staticcheck release) stays deliberate. A golang PR arrives red until
-    # `go mod edit -toolchain=go<X.Y.Z>` and `npm run sync:image-pins` run on its
-    # branch (scripts/go-toolchain-policy.test.mjs).
+    # `go mod edit -toolchain=go<X.Y.Z>`, `npm run sync:image-pins` and
+    # `npm run sync:agents` run on its branch (scripts/go-toolchain-policy.test.mjs);
+    # then re-run govulncheck, as docs/agents/merging.md says.
     ignore:
       - dependency-name: "golang"
         update-types:
