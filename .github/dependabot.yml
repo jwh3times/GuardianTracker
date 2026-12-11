@@ -7,7 +7,7 @@
 # Docs: https://docs.github.com/code-security/dependabot
 version: 2
 updates:
-  # ── Go modules + declared Go tools (backend/api-service — Go 1.26.x) ──
+  # ── Go modules + declared Go tools (backend/api-service; the Go release is go.mod's toolchain line) ──
   - package-ecosystem: "gomod"
     directory: "/backend/api-service"
     schedule:
