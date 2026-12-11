@@ -323,8 +323,9 @@ Task status lives on GitHub, not in this repository's files. See
   another issue is a native `blocked_by` edge. Every open item has a `Priority`
   (`P1 — Next` to `P4 — Parked`).
 - **The ready frontier is computed, not asserted:** open `ready-for-agent`
-  issues without `blocked`, with no open native blocker and no assignee, in
-  `Priority` order.
+  issues without `blocked`, with no open native blocker, no assignee and a
+  `Priority` other than `P4 — Parked`, in `Priority` order
+  ([Board fields](./docs/agents/issue-tracker.md#board-fields)).
 - Record point-in-time findings as comments on the issue they informed. Do not
   create standing status documents; that is the drift ADR 0022 removes.
 
