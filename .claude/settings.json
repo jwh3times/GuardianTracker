@@ -23,7 +23,7 @@
       "Bash(npm test -- --coverage)",
       "Bash(npm ci)",
       "Bash(go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...)",
-      "Bash(GOTOOLCHAIN=go1.27.4 go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...)",
+      "Bash(GOTOOLCHAIN=go1.27.5 go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...)",
       "Bash(go test ./...)",
       "Bash(go test -race ./...)",
       "Bash(go test -coverprofile=coverage.out ./...)",
