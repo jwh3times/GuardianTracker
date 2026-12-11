@@ -88,7 +88,8 @@ Regression) and `version.yml` (the release after a merge).
   image (#544). Dependabot never moves `go.mod`'s `toolchain` line (dependabot-core #13520). Such
   a PR is NEEDS EFFORT with a mechanical fix on its branch: `go mod edit -toolchain=go<X.Y.Z>` in
   `backend/api-service/` with the release it proposed, then `npm run sync:image-pins`, which also
-  rewrites the `GOTOOLCHAIN=` pins; then `npm run sync:agents`. The `docker` entry ignores
+  rewrites the `GOTOOLCHAIN=` pins; then `npm run sync:agents`, and re-run `govulncheck` as
+  [merging.md](merging.md#reds-that-arent-the-code) says. The `docker` entry ignores
   `golang` minor and major updates, so these PRs are patches of the current Go minor: Dependabot
   proposes only the highest tag, and a new minor would otherwise hide the next patch. Moving to a
   new Go minor is deliberate, and also needs a Staticcheck release that supports it (#564).
@@ -147,7 +148,8 @@ Regression) and `version.yml` (the release after a merge).
   the release notes (gin, pgx, golang-jwt and go-sqlite3 are the load-bearing ones). Staticcheck
   needs the `GOTOOLCHAIN=` value AGENTS.md's Staticcheck line carries. Moving the Go version itself
   is `go mod edit -toolchain=go<X.Y.Z>`, then `npm run sync:image-pins` and `npm run sync:agents`
-  (`npm run test:go-toolchain-policy` checks every copy). Close Dependabot's Go release-candidate
+  (`npm run test:go-toolchain-policy` checks every copy), then the `govulncheck` re-run
+  [merging.md](merging.md#reds-that-arent-the-code) describes. Close Dependabot's Go release-candidate
   proposals for the builder image.
 - **Build-critical npm major** (frontend): from `frontend/`, run `npm run type-check`,
   `npm run lint`, `npm test -- --coverage` (the gate in `vite.config.ts` is lines 70% and branches
