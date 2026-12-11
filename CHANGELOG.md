@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.171] - 2026-12-11
+
+### Changed
+
+- chore: bump `@tanstack/react-query` from `5.108.4` to `5.108.5` in `/frontend` in the npm-minor-and-patch group (#607)
+
 ## [1.18.170] - 2026-12-08
 
 ### Changed
@@ -3181,7 +3187,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.170...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.171...HEAD
+[1.18.171]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.170...v1.18.171
 [1.18.170]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.169...v1.18.170
 [1.18.169]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.168...v1.18.169
 [1.18.168]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.167...v1.18.168
