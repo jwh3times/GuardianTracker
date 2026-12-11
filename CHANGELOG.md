@@ -17,6 +17,21 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.175] - 2026-12-11
+
+### Changed
+
+- `docs/agents/merging.md` now says to re-run `go tool govulncheck ./...` after a
+  standard-library fix moves the Go toolchain, and to fix any module advisory the
+  new scan traces on the same branch. On #609, moving to go1.27.5 surfaced
+  GO-2026-7051 in `golang.org/x/net`. The `golang` image fix in its Dependabot
+  table and `docs/agents/dependabot.md` point to that step.
+
+### Fixed
+
+- The Go modules comment in `.github/dependabot.yml` no longer names Go 1.26.x. It
+  points to `go.mod`'s `toolchain` line, which holds the release the API builds on.
+
 ## [1.18.174] - 2026-12-11
 
 ### Changed
@@ -3214,7 +3229,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.174...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.175...HEAD
+[1.18.175]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.174...v1.18.175
 [1.18.174]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.173...v1.18.174
 [1.18.173]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.172...v1.18.173
 [1.18.172]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.171...v1.18.172
