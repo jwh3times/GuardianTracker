@@ -160,7 +160,8 @@ jwh3times 4
 - `Triage`: mirrors the triage label — `ready-for-agent`, `ready-for-human`, `needs-info`,
   `needs-triage`, `wontfix`.
 - `Priority`: `P1 — Next`, `P2 — Soon`, `P3 — Later`, `P4 — Parked`. Set on every open item,
-  blocked or not; the board's manual order follows it (ADR 0026).
+  blocked or not; the board's manual order follows it (ADR 0026). `P4 — Parked` parks the issue:
+  `what-next` counts it as parked rather than ranking it. `P1` to `P3` only order work.
 - `Due` (date): set only when the action has a real deadline (an expiry, a renewal, an offer's end,
   a date someone else set), never an aspirational one; empty otherwise.
 
