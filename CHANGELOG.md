@@ -17,6 +17,16 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.177] - 2026-12-11
+
+### Fixed
+
+- `docs/agents/issue-tracker.md` now says the board's `P4 — Parked` priority parks an
+  issue, and `P1` to `P3` only order work. The shared skills taken in #606 count a
+  priority value as parked only where this setting says so, so without it
+  `/what-next` ranked parked items as live work. `AGENTS.md`'s ready frontier now
+  leaves out `P4 — Parked` issues to match.
+
 ## [1.18.176] - 2026-12-11
 
 ### Fixed
@@ -3242,7 +3252,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.176...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.177...HEAD
+[1.18.177]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.176...v1.18.177
 [1.18.176]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.175...v1.18.176
 [1.18.175]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.174...v1.18.175
 [1.18.174]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.173...v1.18.174
