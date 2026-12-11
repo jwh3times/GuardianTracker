@@ -121,9 +121,19 @@ git checkout -B fixup FETCH_HEAD
 git push origin fixup:<dependabot-branch>
 ```
 
-- **Never `@dependabot rebase` afterwards**: Dependabot force-pushes the branch it owns and drops
-  your commit. Use `gh pr update-branch <n>`. A bot PR needs no fragment: `Changelog Version`
-  passes it and `version.yml` writes its section from the PR title.
+- **Catch it up with `gh pr update-branch <n>`, never `@dependabot rebase` afterwards.** By
+  default, Dependabot "will stop rebasing a pull request once extra commits have been pushed to
+  it"
+  ([managing pull requests](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/managing-pull-requests-for-dependency-updates)),
+  and `@dependabot recreate` recreates the PR, "overwriting any edits that have been made to the
+  pull request"
+  ([comment commands](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-pull-request-comment-commands)).
+  What a rebase comment does to your commit is undocumented. A bot PR needs no fragment:
+  `Changelog Version` passes it and `version.yml` writes its section from the PR title.
+- **`gh pr update-branch` cannot clear a conflict**: it exits 1 with "Cannot update PR branch due
+  to conflicts". For a conflicting bot PR that carries your fix, comment `@dependabot recreate`,
+  which drops the fix, then push the fix again onto the recreated branch; each step needs the
+  maintainer's word.
 - **`/open-pr` works on a bot branch too**, when the fix deserves a better entry than the PR title: it
   writes the branch's fragment. Fetch with `git fetch origin pull/<n>/head`, then rename the
   local branch to the bot branch's name and set its upstream.
