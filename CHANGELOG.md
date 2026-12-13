@@ -17,6 +17,16 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.180] - 2026-12-13
+
+### Security
+
+- The release App's private key, `RELEASE_APP_PRIVATE_KEY`, is now an environment secret of the
+  `release` environment, whose deployment-branch policy admits only `main`, instead of a
+  repository secret that a workflow on any branch could read. The `Version` job declares
+  `environment: release` to read it; the workflow header and `docs/agents/ci.md` say where the
+  key lives and why.
+
 ## [1.18.179] - 2026-12-12
 
 ### Changed
@@ -3264,7 +3274,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.179...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.180...HEAD
+[1.18.180]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.179...v1.18.180
 [1.18.179]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.178...v1.18.179
 [1.18.178]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.177...v1.18.178
 [1.18.177]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.176...v1.18.177
