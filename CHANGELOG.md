@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.183] - 2026-12-14
+
+### Changed
+
+- chore: bump `postgres` from `19.0-alpine3.24` to `19.0-alpine3.24` (#619)
+
 ## [1.18.182] - 2026-12-14
 
 ### Changed
@@ -3286,7 +3292,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.182...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.183...HEAD
+[1.18.183]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.182...v1.18.183
 [1.18.182]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.181...v1.18.182
 [1.18.181]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.180...v1.18.181
 [1.18.180]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.179...v1.18.180
