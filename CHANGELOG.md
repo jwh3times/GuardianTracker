@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.182] - 2026-12-14
+
+### Changed
+
+- chore: bump `dpage/pgadmin4` from `9.19` to `9.20` in the compose-minor-and-patch group (#618)
+
 ## [1.18.181] - 2026-12-13
 
 ### Changed
@@ -3280,7 +3286,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.181...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.182...HEAD
+[1.18.182]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.181...v1.18.182
 [1.18.181]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.180...v1.18.181
 [1.18.180]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.179...v1.18.180
 [1.18.179]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.178...v1.18.179
