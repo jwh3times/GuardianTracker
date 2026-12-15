@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.187] - 2026-12-15
+
+### Changed
+
+- chore: bump `github.com/mattn/go-sqlite3` from `1.14.53` to `1.14.54` in `/backend/api-service` in the go-minor-and-patch group (#623)
+
 ## [1.18.186] - 2026-12-15
 
 ### Changed
@@ -3310,7 +3316,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.186...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.187...HEAD
+[1.18.187]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.186...v1.18.187
 [1.18.186]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.185...v1.18.186
 [1.18.185]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.184...v1.18.185
 [1.18.184]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.183...v1.18.184
