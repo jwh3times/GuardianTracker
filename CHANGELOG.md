@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.191] - 2026-12-16
+
+### Changed
+
+- chore: bump `jsdom` from `31.2.0` to `31.3.0` in `/frontend` in the npm-minor-and-patch group (#627)
+
 ## [1.18.190] - 2026-12-16
 
 ### Changed
@@ -3334,7 +3340,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.190...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.191...HEAD
+[1.18.191]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.190...v1.18.191
 [1.18.190]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.189...v1.18.190
 [1.18.189]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.188...v1.18.189
 [1.18.188]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.187...v1.18.188
