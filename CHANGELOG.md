@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.199] - 2026-12-21
+
+### Changed
+
+- chore: bump the `docker-minor-and-patch` group across 2 directories with 2 updates (#633)
+
 ## [1.18.198] - 2026-12-21
 
 ### Changed
@@ -3382,7 +3388,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.198...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.199...HEAD
+[1.18.199]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.198...v1.18.199
 [1.18.198]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.197...v1.18.198
 [1.18.197]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.196...v1.18.197
 [1.18.196]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.195...v1.18.196
