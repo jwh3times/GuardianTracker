@@ -17,6 +17,14 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.204] - 2026-12-22
+
+### Fixed
+
+- The `[0.2.0]` link in `docs/changelog/0.x.md` opens a GitHub comparison instead of a 404. It
+  compared from `v0.1.0`, a tag that does not exist, and now compares from `v0.1.0.8`, the release
+  before it.
+
 ## [1.18.203] - 2026-12-22
 
 ### Changed
@@ -3431,7 +3439,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.203...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.204...HEAD
+[1.18.204]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.203...v1.18.204
 [1.18.203]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.202...v1.18.203
 [1.18.202]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.201...v1.18.202
 [1.18.201]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.200...v1.18.201
