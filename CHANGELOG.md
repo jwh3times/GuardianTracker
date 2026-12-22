@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.201] - 2026-12-22
+
+### Changed
+
+- chore: bump the `npm-minor-and-patch` group in `/frontend` with 3 updates (#639)
+
 ## [1.18.200] - 2026-12-21
 
 ### Changed
@@ -3394,7 +3400,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.200...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.201...HEAD
+[1.18.201]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.200...v1.18.201
 [1.18.200]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.199...v1.18.200
 [1.18.199]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.198...v1.18.199
 [1.18.198]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.197...v1.18.198
