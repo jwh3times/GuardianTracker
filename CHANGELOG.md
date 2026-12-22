@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.202] - 2026-12-22
+
+### Changed
+
+- chore: bump `actions/create-github-app-token` from `3.4.0` to `3.5.0` in the actions-minor-and-patch group (#638)
+
 ## [1.18.201] - 2026-12-22
 
 ### Changed
@@ -3400,7 +3406,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.201...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.202...HEAD
+[1.18.202]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.201...v1.18.202
 [1.18.201]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.200...v1.18.201
 [1.18.200]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.199...v1.18.200
 [1.18.199]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.198...v1.18.199
