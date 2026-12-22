@@ -116,8 +116,9 @@ updates:
 
   # ── Docker base images (frontend/Dockerfile, frontend/Dockerfile.dev,
   #    frontend/Dockerfile.playwright, backend/api-service/Dockerfile) ──
-  # Dependabot advances a pinned tag and digest together for tagged releases.
-  # Same-tag upstream digest republishes still require the SETUP.md drift check.
+  # Dependabot advances a pinned tag and digest together for tagged releases, and
+  # can propose a digest-only bump when a tag is republished. The SETUP.md drift
+  # check covers any republish it has not proposed.
   - package-ecosystem: "docker"
     directories:
       - "/frontend"
@@ -135,7 +136,7 @@ updates:
     # The golang builder follows go.mod's toolchain, and Dependabot proposes only
     # the highest tag: once a new Go minor ships, a patch for the current minor
     # would never arrive. Patches only, so a minor move (which can also need a
-    # Staticcheck release) stays deliberate. A golang PR arrives red until
+    # Staticcheck release) stays deliberate. A golang tag bump arrives red until
     # `go mod edit -toolchain=go<X.Y.Z>`, `npm run sync:image-pins` and
     # `npm run sync:agents` run on its branch (scripts/go-toolchain-policy.test.mjs);
     # then re-run govulncheck, as docs/agents/merging.md says.

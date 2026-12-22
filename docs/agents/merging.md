@@ -75,7 +75,8 @@ Services` on `main` and every open PR at once. Grep the failing log for `GO-20`:
   E: Failed to fetch https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/InRelease  403  Forbidden
   ```
 
-  The fresh run after `gh pr update-branch` passed.
+  Start a fresh run: `gh pr update-branch <n>` when the PR is behind, which cleared it on #634,
+  otherwise `gh run rerun <id> --failed`.
 
 - **`Build Docker Images` can fail at "Set up Docker Buildx"**, before any image builds, when Docker
   Hub is down (#638). The identifying line is:
@@ -84,7 +85,7 @@ Services` on `main` and every open PR at once. Grep the failing log for `GO-20`:
   failed to authorize: failed to fetch oauth token: unexpected status from POST request to https://auth.docker.io/token: 502 Bad Gateway
   ```
 
-  The fresh run after `gh pr update-branch` passed.
+  Once Docker Hub is back, start a fresh run the same way; `gh pr update-branch` cleared it on #638.
 
 ## Before merging
 
@@ -149,14 +150,14 @@ git push origin fixup:<dependabot-branch>
   What a rebase comment does to your commit is undocumented. A bot PR needs no fragment:
   `Changelog Version` passes it and `version.yml` writes its section from the PR title.
 - **`gh pr update-branch` cannot clear a conflict**: it exits 1 with "Cannot update PR branch due
-  to conflicts". For a conflicting bot PR that carries your fix, comment `@dependabot recreate`,
-  which drops the fix, then push the fix again onto the recreated branch; each step needs the
+  to conflicts". For a conflicting bot PR that carries your fix, merge `main` in by hand, which
+  keeps the fix. When the conflict can't be resolved by hand, comment `@dependabot recreate`, which
+  drops the fix, then push the fix again onto the recreated branch. Each step needs the
   maintainer's word.
 - **A Node image bump and an `@playwright/test` bump open together conflict once both are fixed**,
-  because the fixes edit adjacent `ARG` lines in `frontend/Dockerfile.playwright`. Merging `main`
-  in by hand keeps the fix, so nothing needs recreating (#635). Land the docker PR first. Then, on
-  the npm branch, commit the Playwright pin, merge `origin/main`, keep `main`'s `NODE_IMAGE` and
-  the branch's `PLAYWRIGHT_IMAGE`, and push once.
+  because the fixes edit adjacent `ARG` lines in `frontend/Dockerfile.playwright` (#635). Land the
+  docker PR first. Then, on the npm branch, commit the Playwright pin, merge `origin/main`, keep
+  `main`'s `NODE_IMAGE` and the branch's `PLAYWRIGHT_IMAGE`, and push once.
 - **`/open-pr` works on a bot branch too**, when the fix deserves a better entry than the PR title: it
   writes the branch's fragment. Fetch with `git fetch origin pull/<n>/head`, then rename the
   local branch to the bot branch's name and set its upstream.

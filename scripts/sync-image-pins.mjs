@@ -12,7 +12,7 @@
 // Why this exists: npm, gomod and docker are separate Dependabot ecosystems and
 // cannot land in one PR. A `@playwright/test` bump therefore arrives with the
 // image pin untouched, a Node bump edits only the two plain frontend
-// Dockerfiles, and a golang bump moves the builder without go.mod (Dependabot
+// Dockerfiles, and a golang tag bump moves the builder without go.mod (Dependabot
 // never moves a toolchain directive). Each leaves `Format Check` red on
 // node-version-policy or go-toolchain-policy until someone hand-edits a tag and
 // pastes a fresh digest. That edit is always mechanical, so it belongs in a

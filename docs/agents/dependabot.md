@@ -115,8 +115,10 @@ Regression) and `version.yml` (the release after a merge).
   `browserType.launch: Executable doesn't exist at /ms-playwright/...`) green. Confirm with
   `npm run test:policy`. `Browser E2E + Axe` staying green proves nothing here: it installs
   browsers on the runner. The script can also move the Playwright digest with no version change;
-  say so in the PR, since that image renders the visual baselines. Named in the verdicts on #516,
-  #519 and #524; the same re-pin landed in commits `4a74422` and `bf7d2f4`.
+  say so in the PR, since that image renders the visual baselines. Leave out of the commit any
+  digest it moves that another open PR owns ([merging](merging.md#dependency-pull-requests)).
+  Named in the verdicts on #516, #519 and #524; the same re-pin landed in commits `4a74422` and
+  `bf7d2f4`.
 - **`node` image bump** (in the docker group): set `.nvmrc` to the new patch, run
   `npm run sync:image-pins`, then `node --test scripts/node-version-policy.test.mjs`. On a
   digest-only `node` bump, green or not, run `npm run sync:image-pins -- --check`. Worked on #457
