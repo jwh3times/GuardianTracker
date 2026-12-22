@@ -12,7 +12,9 @@ frontend, `frontend/` (Vite, React, TypeScript, Vitest, oxlint, Tailwind, Playwr
 `package.json` holds scripts only and has no lockfile. `.github/dependabot.yml` updates five
 ecosystems: `gomod` in `/backend/api-service`, `npm` in `/frontend`, `github-actions`, `docker`
 (the three frontend Dockerfiles and `backend/api-service/Dockerfile`) and `docker-compose`
-(`docker-compose.yml`: postgres and pgadmin). Each groups its minor and patch bumps into one PR.
+(`docker-compose.yml`: postgres and pgadmin). Each groups its minor and patch bumps into one PR,
+but a digest-only bump, where the tag stays the same, can arrive outside its group as its own PR
+(#632, and #634 beside the docker group's #633).
 In npm, the majors of four peer-locked families arrive as one PR each: `react`, `vite-ecosystem`,
 `testing-library` and `oxlint-and-typescript`.
 
@@ -82,7 +84,7 @@ Regression) and `version.yml` (the release after a merge).
   so Compose reports `postgres` unhealthy. That happened on 2026-11-24 after #537 (18 to 19). It
   is always NEEDS EFFORT and needs no external confirmation, with the steps grounded in this
   repository.
-- A `golang` builder bump in `backend/api-service/Dockerfile` fails `Format Check` on its own:
+- A `golang` builder tag bump in `backend/api-service/Dockerfile` fails `Format Check` on its own:
   `scripts/go-toolchain-policy.test.mjs` requires the builder tag to equal the release `go.mod`
   names, because CI tests on that release and only `Build Docker Images` compiles with the builder
   image (#544). Dependabot never moves `go.mod`'s `toolchain` line (dependabot-core #13520). Such
@@ -92,7 +94,9 @@ Regression) and `version.yml` (the release after a merge).
   [merging.md](merging.md#reds-that-arent-the-code) says. The `docker` entry ignores
   `golang` minor and major updates, so these PRs are patches of the current Go minor: Dependabot
   proposes only the highest tag, and a new minor would otherwise hide the next patch. Moving to a
-  new Go minor is deliberate, and also needs a Staticcheck release that supports it (#564).
+  new Go minor is deliberate, and also needs a Staticcheck release that supports it (#564). A
+  digest-only `golang` bump passes the policy, which compares the tag, and needs no companion
+  change (#634).
 - Every job runs on GitHub-hosted `ubuntu-latest` except the non-required
   `Test Workspace Portability (Windows)` job in `ci-cd.yml`, on `windows-latest`.
 - `scripts/node-version-policy.test.mjs` compares versions and tags, never digests, so a
@@ -111,8 +115,10 @@ Regression) and `version.yml` (the release after a merge).
   `browserType.launch: Executable doesn't exist at /ms-playwright/...`) green. Confirm with
   `npm run test:policy`. `Browser E2E + Axe` staying green proves nothing here: it installs
   browsers on the runner. The script can also move the Playwright digest with no version change;
-  say so in the PR, since that image renders the visual baselines. Named in the verdicts on #516,
-  #519 and #524; the same re-pin landed in commits `4a74422` and `bf7d2f4`.
+  say so in the PR, since that image renders the visual baselines. Leave out of the commit any
+  digest it moves that another open PR owns ([merging](merging.md#dependency-pull-requests)).
+  Named in the verdicts on #516, #519 and #524; the same re-pin landed in commits `4a74422` and
+  `bf7d2f4`.
 - **`node` image bump** (in the docker group): set `.nvmrc` to the new patch, run
   `npm run sync:image-pins`, then `node --test scripts/node-version-policy.test.mjs`. On a
   digest-only `node` bump, green or not, run `npm run sync:image-pins -- --check`. Worked on #457

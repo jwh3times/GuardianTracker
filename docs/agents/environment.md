@@ -44,10 +44,8 @@ showing the private branch name.
 
 Frontend tooling uses the exact Node.js 26 patch in the root `.nvmrc`.
 `frontend/package.json` accepts the Node 26 line only; CI and all three frontend
-Dockerfiles use the exact `.nvmrc` patch. Node 26 remains Current until its
-scheduled LTS transition on October 28, 2026; this project intentionally accepts
-that short-term churn because Node is frontend development/build tooling and the
-deployed frontend runtime is nginx.
+Dockerfiles use the exact `.nvmrc` patch. Node 26 is an LTS line ("Lithium"). Node
+is frontend development/build tooling only: the deployed frontend runtime is nginx.
 
 ## Required runtime values
 

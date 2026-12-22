@@ -11,8 +11,8 @@
 //
 // Why this exists: npm, gomod and docker are separate Dependabot ecosystems and
 // cannot land in one PR. A `@playwright/test` bump therefore arrives with the
-// image pin untouched, a Node bump edits only the two plain frontend
-// Dockerfiles, and a golang bump moves the builder without go.mod (Dependabot
+// image pin untouched, a Node tag bump edits only the two plain frontend
+// Dockerfiles, and a golang tag bump moves the builder without go.mod (Dependabot
 // never moves a toolchain directive). Each leaves `Format Check` red on
 // node-version-policy or go-toolchain-policy until someone hand-edits a tag and
 // pastes a fresh digest. That edit is always mechanical, so it belongs in a
@@ -21,9 +21,10 @@
 // Dockerfile.
 //
 // Only pins a repo version file *owns* are in scope. nginx, alpine, and postgres
-// are pinned too, but Dependabot's docker ecosystem moves their tag and digest
-// together, so nothing here can drift. (The postgres compose/workflow split is a
-// version-consistency problem, and scripts/postgres-pin-policy.test.mjs owns it.)
+// are pinned too, but Dependabot's docker and docker-compose ecosystems move their
+// tag and digest together, so nothing here can drift. (The postgres
+// compose/workflow split is a version-consistency problem, and
+// scripts/postgres-pin-policy.test.mjs owns it.)
 //
 // This talks to the registry, so unlike sync-agents.mjs it is NOT wired
 // into CI — a required check must not depend on the network. The offline policy

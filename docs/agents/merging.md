@@ -68,6 +68,25 @@ Services` on `main` and every open PR at once. Grep the failing log for `GO-20`:
   `toHaveScreenshot`, `Snapshot:` or `failed`. First rule out drifted image pins
   (`npm run sync:image-pins -- --check`), which fail the job at browser launch instead.
 
+- **`Browser E2E + Axe` can fail at "Install Playwright Chromium"**, before any test runs, when
+  Microsoft's apt repository refuses the runner (#634). The identifying line is:
+
+  ```text
+  E: Failed to fetch https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/InRelease  403  Forbidden
+  ```
+
+  Start a fresh run: `gh pr update-branch <n>` when the PR is behind, which cleared it on #634,
+  otherwise `gh run rerun <id> --failed`.
+
+- **`Build Docker Images` can fail at "Set up Docker Buildx"**, before any image builds, when Docker
+  Hub is down (#638). The identifying line is:
+
+  ```text
+  failed to authorize: failed to fetch oauth token: unexpected status from POST request to https://auth.docker.io/token: 502 Bad Gateway
+  ```
+
+  Once Docker Hub is back, start a fresh run the same way; `gh pr update-branch` cleared it on #638.
+
 ## Before merging
 
 - **The ruleset requires up-to-date branches, and auto-merge is off.** A `BEHIND` PR needs
@@ -131,9 +150,14 @@ git push origin fixup:<dependabot-branch>
   What a rebase comment does to your commit is undocumented. A bot PR needs no fragment:
   `Changelog Version` passes it and `version.yml` writes its section from the PR title.
 - **`gh pr update-branch` cannot clear a conflict**: it exits 1 with "Cannot update PR branch due
-  to conflicts". For a conflicting bot PR that carries your fix, comment `@dependabot recreate`,
-  which drops the fix, then push the fix again onto the recreated branch; each step needs the
+  to conflicts". For a conflicting bot PR that carries your fix, merge `main` in by hand, which
+  keeps the fix. When the conflict can't be resolved by hand, comment `@dependabot recreate`, which
+  drops the fix, then push the fix again onto the recreated branch. Each step needs the
   maintainer's word.
+- **A Node image bump and an `@playwright/test` bump open together conflict once both are fixed**,
+  because the fixes edit adjacent `ARG` lines in `frontend/Dockerfile.playwright` (#635). Land the
+  docker PR first. Then, on the npm branch, commit the Playwright pin, merge `origin/main`, keep
+  `main`'s `NODE_IMAGE` and the branch's `PLAYWRIGHT_IMAGE`, and push once.
 - **`/open-pr` works on a bot branch too**, when the fix deserves a better entry than the PR title: it
   writes the branch's fragment. Fetch with `git fetch origin pull/<n>/head`, then rename the
   local branch to the bot branch's name and set its upstream.
@@ -151,9 +175,13 @@ The bumps that arrive red, and their fixes:
 | Node               | the Node policy wants one exact patch everywhere, and Dependabot edits only two Dockerfiles; its digest can also be single-platform, failing `Build Docker Images`                                                                                         | set `.nvmrc` to the new patch, `npm run sync:image-pins`, then `node --test scripts/node-version-policy.test.mjs`                                                                                                                |
 | Node, digest only  | lands green but can leave `Dockerfile.playwright` stale: the policy test compares versions, not digests                                                                                                                                                    | `npm run sync:image-pins -- --check` on every Node bump, green or not                                                                                                                                                            |
 | `@playwright/test` | the image pin is in the docker ecosystem, so the npm PR can't move it; the visual job then fails at browser launch                                                                                                                                         | `npm run sync:image-pins`; `Browser E2E + Axe` staying green says nothing, since it installs browsers on the runner                                                                                                              |
-| `golang` image     | Dependabot moves the builder but never `go.mod`'s `toolchain`, and the Go toolchain policy wants the builder on `go.mod`'s release                                                                                                                         | `go mod edit -toolchain=go<X.Y.Z>` in `backend/api-service/` with the proposed release, `npm run sync:image-pins`, then `npm run sync:agents`; re-run `govulncheck` (see [Reds that aren't the code](#reds-that-arent-the-code)) |
+| `golang` image tag | Dependabot moves the builder but never `go.mod`'s `toolchain`, and the Go toolchain policy wants the builder on `go.mod`'s release                                                                                                                         | `go mod edit -toolchain=go<X.Y.Z>` in `backend/api-service/` with the proposed release, `npm run sync:image-pins`, then `npm run sync:agents`; re-run `govulncheck` (see [Reds that aren't the code](#reds-that-arent-the-code)) |
 | PostgreSQL version | the `docker-compose` ecosystem doesn't move the `Test Go Services` service container, and the pin policy fails on any retired `postgres:<version>` tag left in a tracked file outside the release history, such as `.claude/agents/postgres-specialist.md` | realign `ci-cd.yml`'s service image and edit the authored agent file, then `npm run sync:agents`; `sync:image-pins` doesn't own this pin                                                                                         |
+
+A digest-only `golang` bump needs no companion change: the Go toolchain policy compares the tag, so
+`Format Check` passes on the PR as it arrives (#634).
 
 `sync:image-pins` re-resolves every pin, and Microsoft republishes Playwright tags in place, so it
 can move the Playwright digest with no version change. Say so in the PR: that image renders the
-visual baselines.
+visual baselines. It can also move a `golang` or `node` digest that another open PR owns, as it did
+on #633 and #635 with the `golang` digest in #634. Leave that hunk out of the commit.
