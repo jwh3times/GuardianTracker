@@ -220,6 +220,8 @@ test("a push to main asks when the project's own remote is missing, or fetches a
 });
 
 test("the project is the same however its address is written, and a wiki or a namesake is not", () => {
+  // An address shaped like a mailbox must be at `github.com` or a reserved name: a consumer's
+  // contact-data check rejects any other (`docs/consumer-traps.md`).
   const same = [
     "https://github.com/me/project",
     "https://github.com/me/project.git/",
@@ -228,7 +230,7 @@ test("the project is the same however its address is written, and a wiki or a na
     "git@github.com:me/project.git",
     "github.com:/me/project.git",
     "ssh://git@github.com/me/project.git",
-    "ssh://git@ssh.github.com:443/me/project.git",
+    "ssh://ssh.github.com:443/me/project.git",
     "git+ssh://git@github.com:22/me/project",
   ];
   const other = [
@@ -243,7 +245,7 @@ test("the project is the same however its address is written, and a wiki or a na
   const unreadable = ["github-work:me/project.git", "../elsewhere", "/srv/git/project.git", ".", "file:///srv/project.git", "C:/dev/project", "nowhere", "https://github.com/project", "https://github.com/me/%70roject", "$REMOTE", "\"$(cat remote.txt)\""];
   // A second GitHub account's usual alias has a dot, so it reads like a host of its own.
   unreadable.push("git@github.com-work:me/project.git", "ssh://git@github.com-work/me/project");
-  other.push("git@github.com-work:me/project-notes.git", "git@gitlab.com:you/project.git");
+  other.push("git@github.com-work:me/project-notes.git", "git@gitlab.example.com:you/project.git");
   for (const url of same) assert.deepEqual(rules(pushFrom("/repo", `git push ${url} main`)), ["A1"], url);
   for (const url of other) assert.equal(pushFrom("/repo", `git push ${url} main`), null, url);
   for (const url of unreadable) assert.deepEqual(rules(pushFrom("/repo", `git push ${url} main`)), ["A5"], url);
