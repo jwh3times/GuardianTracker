@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.212] - 2026-12-29
+
+### Changed
+
+- chore: bump `github.com/jackc/pgx/v5` from `5.13.0` to `5.14.0` in `/backend/api-service` in the go-minor-and-patch group (#649)
+
 ## [1.18.211] - 2026-12-28
 
 ### Changed
@@ -3481,7 +3487,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.211...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.212...HEAD
+[1.18.212]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.211...v1.18.212
 [1.18.211]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.210...v1.18.211
 [1.18.210]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.209...v1.18.210
 [1.18.209]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.208...v1.18.209
