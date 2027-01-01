@@ -17,6 +17,12 @@ Older release notes are retained in [1.0–1.1](docs/changelog/1.0-1.1.md) and [
 
 No unreleased changes.
 
+## [1.18.216] - 2027-01-01
+
+### Changed
+
+- Merge pull request #655 from jwh3times/chore/take-skills (#655)
+
 ## [1.18.215] - 2027-01-01
 
 ### Changed
@@ -3505,7 +3511,8 @@ No unreleased changes.
   paths, and require quoted Kubernetes `stringData` values before installing a
   plaintext target.
 
-[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.215...HEAD
+[Unreleased]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.216...HEAD
+[1.18.216]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.215...v1.18.216
 [1.18.215]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.214...v1.18.215
 [1.18.214]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.213...v1.18.214
 [1.18.213]: https://github.com/jwh3times/GuardianTracker/compare/v1.18.212...v1.18.213
